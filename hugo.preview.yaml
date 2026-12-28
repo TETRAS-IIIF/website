@@ -1,0 +1,5 @@
+# Added to hugo.yaml for the GitHub Pages preview: same site, hidden from search engines.
+baseURL: https://tetras-iiif.github.io/website/
+cascade:
+  - params:
+      noindex: true

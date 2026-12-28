@@ -1,0 +1,17 @@
+{{- /*
+Full-width photo banner of the home page. Buttons go inside.
+
+@param {string} title
+@param {string} subtitle
+
+@example {{< hero title="…" subtitle="…" >}}{{< hextra/hero-button text="…" link="…" >}}{{< /hero >}}
+*/ -}}
+{{- $photo := resources.Get "images/hero.webp" -}}
+<div class="mmu-hero not-prose">
+  <img class="mmu-hero-photo" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="" fetchpriority="high" />
+  <div class="mmu-hero-text">
+    <h1>{{ .Get "title" }}</h1>
+    <p>{{ .Get "subtitle" }}</p>
+    <div class="mmu-hero-buttons">{{ .Inner }}</div>
+  </div>
+</div>
