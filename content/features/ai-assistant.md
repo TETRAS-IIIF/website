@@ -35,7 +35,7 @@ The cost of each answer and your use for the month are shown under the message b
 Write your transcription rules, the tags to use or the language of the answers once, in the project's settings. The assistant follows them in every conversation.
 
 {{< callout type="info" >}}
-The assistant uses AI models from Anthropic or Mistral. When you ask it something, your request and the texts and images it needs to answer are sent to the company that runs the model. If you don't use the assistant, MMU sends them nothing. What is included depends on your plan.
+The assistant uses AI models from Anthropic or Mistral. When you ask it something, your request and the texts and images it needs to answer are sent to the company that runs the model. If you don't use the assistant, MMU sends them nothing. Every [plan](../../pricing/#ai-credit) includes some use of the assistant.
 {{< /callout >}}
 
 {{< cta >}}

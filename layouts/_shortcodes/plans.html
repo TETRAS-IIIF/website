@@ -1,0 +1,50 @@
+{{- /*
+The plans of data/plans.yaml: one card each, with a switch for the currency and one for the billing period.
+No script: the switches are radio buttons, and the styles show the price that matches (custom.css).
+
+@param {string} intro (optional) A sentence above the switches
+
+@example {{< plans intro="…" >}}
+*/ -}}
+<div class="mmu-plans not-prose">
+  {{- with .Get "intro" }}<p class="mmu-plans-intro">{{ . }}</p>{{ end }}
+  <div class="mmu-switches">
+    <fieldset class="mmu-switch">
+      <legend>Currency</legend>
+      <label><input type="radio" name="mmu-currency" id="mmu-eur" checked /><span>€ Euro</span></label>
+      <label><input type="radio" name="mmu-currency" id="mmu-usd" /><span>$ Dollar</span></label>
+    </fieldset>
+    <fieldset class="mmu-switch">
+      <legend>Billing</legend>
+      <label><input type="radio" name="mmu-period" id="mmu-month" checked /><span>Monthly</span></label>
+      <label><input type="radio" name="mmu-period" id="mmu-year" /><span>Yearly</span></label>
+    </fieldset>
+  </div>
+  <div class="mmu-plan-cards">
+    {{- range hugo.Data.plans.plans }}
+    {{- $plan := . }}
+    <section class="mmu-plan" aria-labelledby="mmu-plan-{{ .id }}">
+      <h2 id="mmu-plan-{{ .id }}">{{ .name }}</h2>
+      <p class="mmu-plan-for">{{ .for }}</p>
+      {{- range $currency := slice "eur" "usd" }}
+      {{- $prices := index $plan $currency }}
+      {{- /* A plan without a yearly price shows its monthly one in both cases. */ -}}
+      {{- range $period := slice "month" "year" }}
+      {{- with or (index $prices $period) $prices.month }}
+      <p class="mmu-price mmu-{{ $currency }} mmu-{{ $period }}">
+        <strong>{{ .price }}</strong> / month
+        <small>{{ .note }}{{ if and $prices.year (eq $period "month") }}{{ else if and .note (eq $period "year") (not $prices.year) }}, billed monthly{{ end }}</small>
+      </p>
+      {{- end }}
+      {{- end }}
+      {{- end }}
+      <ul>
+        {{- range .highlights }}
+        <li>{{ . }}</li>
+        {{- end }}
+      </ul>
+      <a class="mmu-button{{ if ne .id "pro" }} mmu-button-plain{{ end }}" href="{{ site.Params.app }}{{ .path }}">{{ .button }}</a>
+    </section>
+    {{- end }}
+  </div>
+</div>

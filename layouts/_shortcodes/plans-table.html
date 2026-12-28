@@ -1,0 +1,32 @@
+{{- /*
+The comparison of data/plans.yaml. The build fails if a line doesn't have one value per plan.
+
+@example {{< plans-table >}}
+*/ -}}
+{{- $plans := hugo.Data.plans.plans -}}
+<div class="mmu-compare not-prose" tabindex="0" role="region" aria-label="Comparison of the plans">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        {{- range $plans }}
+        <th scope="col">{{ .name }}</th>
+        {{- end }}
+      </tr>
+    </thead>
+    {{- range hugo.Data.plans.compare }}
+    <tbody>
+      <tr class="mmu-compare-title"><th scope="colgroup" colspan="{{ add 1 (len $plans) }}">{{ .title }}</th></tr>
+      {{- range .rows }}
+      {{- if ne (len .values) (len $plans) }}{{ errorf "data/plans.yaml: %q needs %d values" .name (len $plans) }}{{ end }}
+      <tr>
+        <th scope="row">{{ .name }}</th>
+        {{- range .values }}
+        <td>{{ if eq . true }}<span aria-hidden="true">✓</span><span class="mmu-hidden">Yes</span>{{ else if eq . false }}<span aria-hidden="true">–</span><span class="mmu-hidden">No</span>{{ else }}{{ . }}{{ end }}</td>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </tbody>
+    {{- end }}
+  </table>
+</div>

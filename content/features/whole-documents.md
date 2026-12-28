@@ -45,7 +45,7 @@ The drafts wait for you beside the images. Those the assistant was unsure about 
 Each job keeps its instruction, its model and its results: how many drafts were accepted, corrected or rejected. You can see which model works best on your documents before you launch the next one.
 
 {{< callout type="info" >}}
-Whole-document annotation depends on your plan. A large collection to process? [Write to us](mailto:mmu@tetras-libre.fr).
+Whole-document annotation is part of the Pro and Max [plans](../../pricing/). The documentation has [a full worked example](../../docs/whole-documents/).
 {{< /callout >}}
 
 {{< cta >}}

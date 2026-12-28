@@ -90,13 +90,18 @@ Links to other sites are not checked.
 
 Inside `hero-button` and `feature-card`, write links to this site without the first slash (`features/`, not `/features/`): with it, they break in the preview.
 
+## Documentation and pricing
+
+- `content/docs/` is the documentation, one page per subject. The side menu follows `weight`. Names of buttons are in bold, as MMU shows them: check them in the app when it changes.
+- `content/pricing.md` is the pricing page. The plans, prices and limits are in `data/plans.yaml` only; `{{< plans >}}` shows the cards and `{{< plans-table >}}` the comparison. The file says what it must match in MMU.
+
 ## Features pages
 
 `content/features/` has an overview, one page per feature and one page per audience. The side menu follows `weight`. They use these blocks:
 
 | Block | What it does |
 |---|---|
-| `{{< screenshot src="workspace.webp" alt="…" caption="…" >}}` | A picture from `assets/images/features/`. The build fails without a text alternative |
+| `{{< screenshot src="workspace.webp" alt="…" caption="…" >}}` | A picture from `assets/images/app/`. The build fails without a text alternative |
 | `{{< cta title="…" text="…" >}}` | The "Start for free" and "Talk to us" buttons. The addresses are in `hugo.yaml` |
 | `{{< numbered >}}` | Numbered steps, one `###` heading each |
 
