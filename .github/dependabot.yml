@@ -1,7 +1,12 @@
-# Weekly updates of the theme (gomod), Hugo and the link checker (docker-compose), and the CI actions.
+# Weekly updates of the theme (gomod), Hugo and Caddy (docker), the link checker
+# (docker-compose), and the CI actions.
 version: 2
 updates:
   - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly

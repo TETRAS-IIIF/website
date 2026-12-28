@@ -1,0 +1,13 @@
+# Only what the build needs goes into the image: no settings file, no git history.
+*
+!assets
+!content
+!data
+!i18n
+!layouts
+!static
+!go.mod
+!go.sum
+!hugo.yaml
+!hugo.preview.yaml
+!Caddyfile

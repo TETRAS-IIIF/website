@@ -1,0 +1,16 @@
+# The files to combine are listed in COMPOSE_FILE, in .env: see .env.dev.sample and .env.prod.sample.
+services:
+  website:
+    build:
+      context: .
+      args:
+        BASE_URL: ${HTTP_PROTOCOL}://${HOST}/
+        NOINDEX: ${NOINDEX:-false}
+    restart: ${RESTART}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+      start_interval: 1s

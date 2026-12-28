@@ -1,0 +1,5 @@
+services:
+  website:
+    ports:
+      # Loopback only: reach it from this machine, through an SSH tunnel, or from a web server on this machine.
+      - "127.0.0.1:${PORT}:8080"

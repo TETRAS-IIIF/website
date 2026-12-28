@@ -1,7 +1,11 @@
-# Pinned tools, so that everyone and the CI build the site the same way.
+# Used by `just check` and `just theme`, whatever the .env file says.
+name: mmu-website-tools
+
 services:
   hugo:
-    image: ghcr.io/gohugoio/hugo:v0.173.2
+    build:
+      context: .
+      target: hugo
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     environment:
       HOME: /tmp
@@ -9,13 +13,9 @@ services:
       GOFLAGS: -modcacherw
     volumes:
       - .:/project
-    ports:
-      - "127.0.0.1:${PORT:-1313}:1313"
-    command: server --bind 0.0.0.0 --disableFastRender
 
   lychee:
     image: lycheeverse/lychee:0.25.0
     volumes:
       - .:/site:ro
     network_mode: none
-    profiles: [check]
