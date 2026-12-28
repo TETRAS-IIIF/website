@@ -104,3 +104,90 @@ html {
   color: var(--color-primary-600, #1967d2);
   text-decoration: underline;
 }
+
+.mmu-screenshot {
+  margin: 2rem 0;
+}
+
+.mmu-screenshot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(128 128 128 / 0.3);
+  border-radius: 0.75rem;
+}
+
+.mmu-screenshot figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.mmu-cta {
+  margin: 2rem 0;
+}
+
+.mmu-cta-box {
+  margin: 2.5rem 0;
+  padding: 1.75rem;
+  border: 1px solid rgb(128 128 128 / 0.3);
+  border-radius: 1rem;
+}
+
+.mmu-cta-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.mmu-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.mmu-cta-box .mmu-cta-buttons {
+  margin-top: 1.25rem;
+}
+
+.mmu-button {
+  padding: 0.65rem 1.4rem;
+  border: 1px solid #1967d2;
+  border-radius: 999px;
+  background: #1967d2;
+  color: #fff;
+  font-weight: 500;
+}
+
+.mmu-button:hover {
+  background: #1454ad;
+}
+
+.mmu-button-plain {
+  background: transparent;
+  color: inherit;
+}
+
+.mmu-button-plain:hover {
+  background: rgb(128 128 128 / 0.15);
+}
+
+.mmu-home-title {
+  margin: 4rem 0 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+/* Cards inside a page: under a heading with a line, in a narrower column than on the home page. */
+.content .hextra-feature-grid {
+  margin-top: 1.5rem;
+}
+
+.content .hextra-feature-card h3 {
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+/* The brand blue is too dark for links on black. */
+.dark .content a:not([class]) {
+  color: #7ab0f5;
+}
