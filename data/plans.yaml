@@ -1,0 +1,72 @@
+# The plans, shown on /pricing/ by the `plans` shortcode.
+# They must match MMU: backend/src/plans/plans.ts (limits), backend/src/billing/stripe-catalog.ts (prices),
+# and ASSISTANT_PLAN_CREDITS and ASSISTANT_BATCH_PLANS in mmu-agents-backend.
+#
+# € prices are shown with 20% VAT; `excl` is the same price without it. $ prices are before tax.
+
+plans:
+  - id: free
+    name: Free
+    for: To discover MMU, or for a small project.
+    button: Start for free
+    path: ""
+    eur: { month: { price: "€0" } }
+    usd: { month: { price: "$0" } }
+    highlights:
+      - 3 projects
+      - 500 MB of storage
+      - 1 published project
+      - The AI assistant, with $0.50 of credit a month
+  - id: pro
+    name: Pro
+    for: For regular work, alone or as a team.
+    button: Choose Pro
+    path: app/settings/plan
+    eur:
+      month: { price: "€24", note: "VAT included (€20 excl. VAT)" }
+      year: { price: "€20.40", note: "€244.80 a year, VAT included (€204 excl. VAT)" }
+    usd:
+      month: { price: "$20", note: "before tax" }
+      year: { price: "$17", note: "$204 a year, before tax" }
+    highlights:
+      - Unlimited projects and sharing
+      - 20 GB of storage
+      - Whole-document annotation
+      - $5 of AI credit a month
+  - id: max
+    name: Max
+    for: For large collections and heavy use of the assistant.
+    button: Choose Max
+    path: app/settings/plan
+    eur: { month: { price: "€120", note: "VAT included (€100 excl. VAT)" } }
+    usd: { month: { price: "$100", note: "before tax" } }
+    highlights:
+      - Everything in Pro
+      - 100 GB of storage
+      - Files up to 2 GB
+      - $50 of AI credit a month
+
+# One value per plan, in the same order. true / false: a tick or a dash.
+compare:
+  - title: Your work
+    rows:
+      - { name: Projects, values: ["3", Unlimited, Unlimited] }
+      - { name: Storage, values: [500 MB, 20 GB, 100 GB] }
+      - { name: Largest file, values: [20 MB, 500 MB, 2 GB] }
+      - { name: Image and video annotation, values: [true, true, true] }
+      - { name: IIIF manifests from your images, values: [true, true, true] }
+      - { name: Metadata and tags, values: [true, true, true] }
+      - { name: "API access, for your scripts", values: [false, true, true] }
+  - title: The AI assistant
+    rows:
+      - { name: "Questions, transcriptions, drafts", values: [true, true, true] }
+      - { name: AI credit each month, values: ["$0.50", "$5", "$50"] }
+      - { name: Whole-document annotation, values: [false, true, true] }
+  - title: Sharing and publishing
+    rows:
+      - { name: People you can share with, values: ["2", Unlimited, Unlimited] }
+      - { name: "Reader, editor and admin rights", values: [true, true, true] }
+      - { name: Published projects (public link), values: ["1", Unlimited, Unlimited] }
+  - title: Help
+    rows:
+      - { name: Support, values: [Documentation, Email, Priority email] }

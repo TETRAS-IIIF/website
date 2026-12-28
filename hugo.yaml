@@ -34,6 +34,9 @@ menu:
     - name: Documentation
       pageRef: /docs
       weight: 20
+    - name: Pricing
+      pageRef: /pricing
+      weight: 30
     - name: Search
       weight: 80
       params:

@@ -4,6 +4,8 @@ columns:
     links:
       - name: Features
         page: /features
+      - name: Pricing
+        page: /pricing
       - name: Documentation
         page: /docs
       - name: Open the app

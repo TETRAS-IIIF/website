@@ -191,3 +191,186 @@ html {
 .dark .content a:not([class]) {
   color: #7ab0f5;
 }
+
+/* Pricing. The switches are radio buttons: the rules below show the price that matches them. */
+.mmu-plans-intro {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.mmu-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.mmu-switch {
+  display: flex;
+  padding: 0.25rem;
+  border: 1px solid rgb(128 128 128 / 0.35);
+  border-radius: 999px;
+}
+
+.mmu-switch legend,
+.mmu-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mmu-switch label {
+  position: relative;
+  cursor: pointer;
+}
+
+.mmu-switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mmu-switch span {
+  display: block;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.mmu-switch input:checked + span {
+  background: #1967d2;
+  color: #fff;
+}
+
+.mmu-switch input:focus-visible + span {
+  outline: 2px solid #1967d2;
+  outline-offset: 2px;
+}
+
+.mmu-plan-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.mmu-plan {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border: 1px solid rgb(128 128 128 / 0.3);
+  border-radius: 1rem;
+}
+
+.mmu-plan h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.mmu-plan-for {
+  margin: 0.4rem 0 1.25rem;
+  min-height: 3rem;
+  opacity: 0.8;
+}
+
+.mmu-price strong {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.mmu-price small {
+  display: block;
+  min-height: 2.5rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.mmu-price.mmu-usd,
+.mmu-price.mmu-year,
+.mmu-plans:has(#mmu-usd:checked) .mmu-price.mmu-eur,
+.mmu-plans:has(#mmu-year:checked) .mmu-price.mmu-month {
+  display: none;
+}
+
+.mmu-plans:has(#mmu-eur:checked):has(#mmu-year:checked) .mmu-price.mmu-eur.mmu-year,
+.mmu-plans:has(#mmu-usd:checked):has(#mmu-month:checked) .mmu-price.mmu-usd.mmu-month,
+.mmu-plans:has(#mmu-usd:checked):has(#mmu-year:checked) .mmu-price.mmu-usd.mmu-year {
+  display: block;
+}
+
+.mmu-plan ul {
+  flex: 1;
+  margin: 1rem 0 1.5rem;
+}
+
+.mmu-plan li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.mmu-plan li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+}
+
+.mmu-plan .mmu-button {
+  text-align: center;
+}
+
+.mmu-compare {
+  position: relative;
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.mmu-compare table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mmu-compare th,
+.mmu-compare td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid rgb(128 128 128 / 0.25);
+  text-align: center;
+  font-weight: 400;
+}
+
+.mmu-compare thead th {
+  font-weight: 600;
+}
+
+.mmu-compare tbody th {
+  text-align: left;
+}
+
+.mmu-compare .mmu-compare-title th {
+  padding-top: 1.75rem;
+  font-weight: 600;
+}
+
+/* The three plans side by side on a phone, without scrolling. */
+@media (max-width: 40rem) {
+  .mmu-compare table {
+    table-layout: fixed;
+    font-size: 0.8rem;
+  }
+
+  .mmu-compare thead td {
+    width: 34%;
+  }
+
+  .mmu-compare th,
+  .mmu-compare td {
+    padding: 0.6rem 0.15rem;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+}
