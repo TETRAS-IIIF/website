@@ -1,0 +1,16 @@
+{{- /*
+Call to action: open the app, or write to us. Addresses come from hugo.yaml.
+
+@param {string} title (optional)
+@param {string} text (optional)
+
+@example {{< cta title="…" text="…" >}}
+*/ -}}
+<div class="mmu-cta{{ if .Get "title" }} mmu-cta-box{{ end }} not-prose">
+  {{- with .Get "title" }}<p class="mmu-cta-title">{{ . }}</p>{{ end }}
+  {{- with .Get "text" }}<p>{{ . }}</p>{{ end }}
+  <div class="mmu-cta-buttons">
+    <a class="mmu-button" href="{{ site.Params.app }}">Start for free</a>
+    <a class="mmu-button mmu-button-plain" href="mailto:{{ site.Params.contactEmail }}">Talk to us</a>
+  </div>
+</div>

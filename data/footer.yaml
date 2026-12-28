@@ -10,6 +10,16 @@ columns:
         url: https://app.mirador-multi-user.com/
       - name: Terms of use
         url: https://app.mirador-multi-user.com/terms
+  - title: Who it is for
+    links:
+      - name: Museums and libraries
+        page: /features/museums-and-libraries
+      - name: Curators
+        page: /features/curators
+      - name: Researchers
+        page: /features/researchers
+      - name: Teachers and students
+        page: /features/teachers-and-students
   - title: Open source
     links:
       - name: MMU

@@ -89,3 +89,15 @@ Links to other sites are not checked.
 `just check-image` builds the production image and checks what it answers.
 
 Inside `hero-button` and `feature-card`, write links to this site without the first slash (`features/`, not `/features/`): with it, they break in the preview.
+
+## Features pages
+
+`content/features/` has an overview, one page per feature and one page per audience. The side menu follows `weight`. They use these blocks:
+
+| Block | What it does |
+|---|---|
+| `{{< screenshot src="workspace.webp" alt="…" caption="…" >}}` | A picture from `assets/images/features/`. The build fails without a text alternative |
+| `{{< cta title="…" text="…" >}}` | The "Start for free" and "Talk to us" buttons. The addresses are in `hugo.yaml` |
+| `{{< numbered >}}` | Numbered steps, one `###` heading each |
+
+The screenshots show example data, made for them on a local MMU, with public domain manuscripts from the Wellcome Collection.
