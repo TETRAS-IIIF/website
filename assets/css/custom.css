@@ -1,0 +1,85 @@
+/* Brand: the blue of the previous site, #1967d2. */
+:root {
+  --primary-hue: 215deg;
+  --primary-saturation: 79%;
+  --primary-lightness: 46%;
+}
+
+/* Home banner: a photo across the whole window, under a page of limited width. */
+.mmu-hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -3rem;
+  margin-bottom: 4rem;
+  min-height: min(38rem, 80vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  background: #2b2b27;
+  overflow: hidden;
+}
+
+.mmu-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 60%;
+  filter: brightness(0.6);
+}
+
+.mmu-hero-text {
+  position: relative;
+  max-width: 48rem;
+  padding: 3rem 1.5rem;
+}
+
+.mmu-hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mmu-hero p {
+  margin-top: 1.25rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.mmu-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* 100vw counts the scrollbar: without this the page scrolls sideways by its width. */
+html {
+  overflow-x: clip;
+}
+
+.mmu-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2rem;
+  padding: 3rem 0 0;
+  font-size: 0.875rem;
+}
+
+.mmu-footer h2 {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.mmu-footer li {
+  margin-bottom: 0.5rem;
+}
+
+.mmu-footer a:hover {
+  text-decoration: underline;
+}

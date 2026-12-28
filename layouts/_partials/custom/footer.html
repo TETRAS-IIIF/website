@@ -1,0 +1,26 @@
+{{- /* Links read from data/footer.yaml. */ -}}
+<div class="mmu-footer">
+  {{- range hugo.Data.footer.columns }}
+    <nav aria-label="{{ .title }}">
+      <h2>{{ .title }}</h2>
+      <ul>
+        {{- range .links }}
+          {{- $url := .url -}}
+          {{- with .page -}}
+            {{- $page := site.GetPage . -}}
+            {{- if not $page }}{{ errorf "data/footer.yaml: no page %q" . }}{{ end -}}
+            {{- $url = $page.RelPermalink -}}
+          {{- end }}
+          <li><a href="{{ $url }}">{{ .name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  {{- end }}
+  <div>
+    <h2>Contact</h2>
+    <ul>
+      <li><a href="mailto:{{ site.Params.contactEmail }}">{{ site.Params.contactEmail }}</a></li>
+      <li>13 rue Martin Luther King<br />38400 Saint-Martin-d'Hères, France</li>
+    </ul>
+  </div>
+</div>

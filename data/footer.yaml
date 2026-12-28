@@ -1,0 +1,32 @@
+# `page` is a page of this site (the build fails if it doesn't exist), `url` any other address.
+columns:
+  - title: MMU
+    links:
+      - name: Features
+        page: /features
+      - name: Documentation
+        page: /docs
+      - name: Open the app
+        url: https://app.mirador-multi-user.com/
+      - name: Terms of use
+        url: https://app.mirador-multi-user.com/terms
+  - title: Open source
+    links:
+      - name: MMU
+        url: https://github.com/TETRAS-IIIF/mirador-multi-user
+      - name: Annotation plugin for images
+        url: https://github.com/TETRAS-IIIF/mirador-annotation-editor
+      - name: Annotation plugin for images and video
+        url: https://github.com/TETRAS-IIIF/mirador-annotation-editor-video
+      - name: Mirador
+        url: https://projectmirador.org/
+      - name: IIIF
+        url: https://iiif.io/
+  - title: Tétras Libre
+    links:
+      - name: Company
+        url: https://www.tetras-libre.fr
+      - name: LinkedIn
+        url: https://www.linkedin.com/company/tetraslibre/
+      - name: GitHub
+        url: https://github.com/TETRAS-IIIF
