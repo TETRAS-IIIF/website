@@ -1,5 +1,5 @@
 {{- /*
-Screenshot of the app, from assets/images/features/. The build fails if the file or its description is missing.
+Screenshot of the app, from assets/images/app/. The build fails if the file or its description is missing.
 
 @param {string} src File name
 @param {string} alt What the picture shows
@@ -10,7 +10,7 @@ Screenshot of the app, from assets/images/features/. The build fails if the file
 {{- $src := .Get "src" -}}
 {{- $alt := .Get "alt" -}}
 {{- if not $alt }}{{ errorf "screenshot %s has no alt text: %s" $src .Position }}{{ end -}}
-{{- with resources.Get (printf "images/features/%s" $src) -}}
+{{- with resources.Get (printf "images/app/%s" $src) -}}
 <figure class="mmu-screenshot not-prose">
   <a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy" /></a>
   {{- with $.Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
