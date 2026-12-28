@@ -1,0 +1,27 @@
+# Production behind the server's Traefik, as for MMU.
+# Needs on the server: the external "traefik" network, the "web" and "websecure"
+# entrypoints, and the "myresolver" certificate resolver.
+services:
+  website:
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.routers.${NAME}.rule=Host(`${HOST}`)"
+      - "traefik.http.routers.${NAME}.entrypoints=websecure"
+      - "traefik.http.routers.${NAME}.tls.certresolver=myresolver"
+      - "traefik.http.routers.${NAME}.middlewares=hardening-${NAME}@docker"
+      - "traefik.http.services.${NAME}.loadbalancer.server.port=8080"
+      - "traefik.http.middlewares.hardening-${NAME}.headers.stsSeconds=15552000"
+      # Plain HTTP goes to HTTPS. A router of its own rather than the `sslredirect`
+      # header option of MMU's file, which Traefik 3 no longer has.
+      - "traefik.http.routers.${NAME}-http.rule=Host(`${HOST}`)"
+      - "traefik.http.routers.${NAME}-http.entrypoints=web"
+      - "traefik.http.routers.${NAME}-http.middlewares=https-${NAME}@docker"
+      - "traefik.http.middlewares.https-${NAME}.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.https-${NAME}.redirectscheme.permanent=true"
+
+networks:
+  traefik:
+    external: true

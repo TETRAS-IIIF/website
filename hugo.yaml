@@ -1,7 +1,6 @@
 baseURL: https://www.mirador-multi-user.com/
 title: Mirador Multi User
 enableRobotsTXT: true
-enableGitInfo: true
 defaultContentLanguage: en
 # No tag or category pages.
 disableKinds: [taxonomy, term]

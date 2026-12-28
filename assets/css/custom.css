@@ -83,3 +83,24 @@ html {
 .mmu-footer a:hover {
   text-decoration: underline;
 }
+
+.mmu-not-found {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+  text-align: center;
+}
+
+.mmu-not-found h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.mmu-not-found p {
+  margin-top: 1rem;
+}
+
+.mmu-not-found a {
+  color: var(--color-primary-600, #1967d2);
+  text-decoration: underline;
+}

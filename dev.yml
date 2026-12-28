@@ -1,0 +1,15 @@
+# Hugo's own server on your files: the page reloads when you save.
+services:
+  website:
+    build:
+      target: hugo
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      HOME: /tmp
+      HUGO_CACHEDIR: /project/.cache/hugo
+      GOFLAGS: -modcacherw
+    volumes:
+      - .:/project
+    command: >-
+      server --bind 0.0.0.0 --port 8080 --disableFastRender
+      --baseURL ${HTTP_PROTOCOL}://${HOST}/ --appendPort=false --liveReloadPort ${PORT}

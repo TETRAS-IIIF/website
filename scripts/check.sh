@@ -12,8 +12,11 @@ if grep -rnwE 'TODO|FIXME|TBD|[Ll]orem ipsum' content data i18n hugo.yaml; then
   exit 1
 fi
 
+tool() { docker compose -f tools.yml run --rm --quiet-pull "$@"; }
+hugo() { tool hugo --minify --panicOnWarning "$@"; }
+
 rm -rf public public-preview
-hugo() { docker compose run --rm --quiet-pull hugo --minify --panicOnWarning "$@"; }
+docker compose -f tools.yml build --quiet hugo
 hugo
 hugo --config hugo.yaml,hugo.preview.yaml --destination public-preview/website
 
@@ -21,7 +24,7 @@ python3 -I scripts/check_html.py public
 python3 -I scripts/check_html.py public-preview/website --noindex
 
 links() {
-  docker compose run --rm --quiet-pull lychee --offline --no-progress --include-fragments \
+  tool lychee --offline --no-progress --include-fragments \
     --index-files index.html --root-dir "/site/$1" "/site/$2/**/*.html"
 }
 links public public
